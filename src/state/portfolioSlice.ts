@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit'
-import { Exchange, PortfolioState, Wallet} from '../types/types'
+import { Exchange, PortfolioState, Wallet} from '../types/portfolio'
 
 
 //initial state of the Portfolio
@@ -19,7 +19,7 @@ const PortfolioSlice = createSlice({
             state.walletConnected =  action.payload 
         },
         connectNewExchange: (state, action:PayloadAction<Exchange>) => {
-            state.exchangesConnected = [...prevState, action.payload]
+            state.exchangesConnected.push(action.payload)
         }
     },
     extraReducers: {}
