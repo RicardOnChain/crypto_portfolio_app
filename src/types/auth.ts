@@ -1,8 +1,8 @@
 export interface User{
     uId: string,
-    email: string,
-    displayName?: string,
-    photoURL?: string,
+    email: string | null,
+    displayName: string | null,
+    photoURL: string | null,
 }
 
 export interface AuthState{
@@ -12,20 +12,25 @@ export interface AuthState{
     isLogingIn: boolean,
     isSigningUp: boolean,
     isLogingOut: boolean
+    error: AuthError | undefined
 }
-//
-//// 
-//export interface LoginCredentials {
-//  email: string;
-//  password: string;
-//}
-//
-//export interface SignupCredentials {
-//  email: string;
-//  password: string;
-//  confirmPassword: string;
-//  displayName?: string;
-//}
+
+export interface AuthError{
+    code: string,
+    message: string
+}
+
+export interface LoginCredentials {
+  email: string;
+  password: string;
+}
+
+export interface SignupCredentials {
+  email: string;
+  password: string;
+  confirmPassword: string;
+  displayName: string;
+}
 //
 //export interface ResetPasswordData {
 //  email: string;
@@ -43,14 +48,14 @@ export interface AuthState{
 //    email: string,
 //    password: string,
 //}
-//
-//// User object returned by Firebase
-//export interface FirebaseUser{
-//    uId:string,
-//    email: string | null,
-//    displayName: string | null,
-//    photoURL: string | null,
-//}
+
+// User object returned by Firebase
+export interface FirebaseUser{
+    uId:string,
+    email: string | null,
+    displayName: string | null,
+    photoURL: string | null,
+}
 //
 //
 //export interface FirebaseAuthError {
@@ -63,11 +68,8 @@ export interface AuthState{
 //    user?: User,
 //    error: AuthError | null
 //}
-//
-//export interface AuthError{
-//    code: string,
-//    message: string
-//}
+
+
 //
 //
 //// Component Prop Types
