@@ -6,5 +6,5 @@ export const store = configureStore({
     },
 })
 
-export type RootState = ReturnType<typeof store.getState>
-export type AppDispatch = typeof store.dispatch
+export type RootState = ReturnType<typeof store.getState> // returns the type of the redux state store
+export type AppDispatch = typeof store.dispatch // returns the type of the dispatch function for the redux state store
