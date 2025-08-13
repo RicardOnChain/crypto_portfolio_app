@@ -1,7 +1,8 @@
 import { createAsyncThunk, createSlice, isRejectedWithValue, PayloadAction } from "@reduxjs/toolkit";
-import { AuthError, AuthState, FirebaseUser, LoginCredentials, SignupCredentials, User } from "../types/auth";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { AuthError, AuthState, FirebaseUser, LoginCredentials, SignupCredentials, User } from "../types/authTypes";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "firebase/auth";
 import { auth } from "../config/firebase";
+
 
 
 const initialState:AuthState = {
@@ -23,12 +24,19 @@ export const signUpUser = createAsyncThunk<
     async (credentials:SignupCredentials, {rejectWithValue}) => {
         try{
             const data = await createUserWithEmailAndPassword(auth,credentials.email,credentials.password)
-            return{ //payload returned in action
+            await updateProfile(data.user,{         //update firebase user profile display name
+                displayName: credentials.username
+            })
+            
+            const user = { //payload returned in action
                 uId: data.user.uid,
                 email: data.user.email,
-                displayName: data.user.displayName,
-                photoURL: data.user.photoURL,
+                username: credentials.username,
+                photoURL: null
             }
+            console.log('✅ signUpUser thunk success:', user)
+            return user
+
         } catch (error:any){
             return rejectWithValue ({
                 code: error.code || 'unknown',
@@ -47,10 +55,11 @@ export const loginUser = createAsyncThunk<
     async (credentials: LoginCredentials, {rejectWithValue}) =>{
         try {
             const data = await signInWithEmailAndPassword(auth, credentials.email, credentials.password)
+            console.log("sent log in firebase request")
             return{
                 uId: data.user.uid,
                 email: data.user.email,
-                displayName: data.user.displayName,
+                username: data.user.displayName,
                 photoURL: data.user.photoURL,
             }
         }catch (error:any){
@@ -82,10 +91,25 @@ export const logoutUser = createAsyncThunk<
     }
 )
 
+
+
+
+
+
 export const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers:{
+        setAuthUser: (state, action:PayloadAction<AuthState>) =>{
+            state.user = action.payload.user
+            state.isAuthenticated = action.payload.isAuthenticated
+            state.isLoading = action.payload.isLoading
+            state.isLogingIn = action.payload.isLogingIn
+            state.isSigningUp = action.payload.isSigningUp
+            state.isLogingOut = action.payload.isLogingOut
+            state.error = action.payload.error
+
+        }
 
     },
     extraReducers(builder) {
@@ -138,4 +162,5 @@ export const authSlice = createSlice({
     }
 })
 
-export default authSlice.reducer
+export const {setAuthUser} = authSlice.actions //exports reducers
+export default authSlice.reducer // exports extra reducers

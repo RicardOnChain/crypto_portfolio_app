@@ -4,6 +4,7 @@ export const store = configureStore({
     reducer:{
         auth: authSlice.reducer
     },
+    devTools: process.env.NODE_ENV !== 'production'
 })
 
 export type RootState = ReturnType<typeof store.getState> // returns the type of the redux state store

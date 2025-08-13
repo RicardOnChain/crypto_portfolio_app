@@ -1,6 +1,6 @@
-import { loginUser } from "../../state/authSlice"
+import { loginUser} from "../../state/authSlice"
 import { auth } from "../../config/firebase"
-import { LoginCredentials } from "../../types/auth"
+import { LoginCredentials } from "../../types/authTypes"
 import { useState } from "react"
 import { useAppDispatch, useAppSelector } from "../../hooks/redux"
 import { AuthError } from "firebase/auth"
@@ -18,9 +18,7 @@ export const Login = () => {
         if (!email || !password){
             return 
         }
-        await dispatch(loginUser({email, password}))
-        console.log ("User Loged In")
-        //navigate to dashboard    
+        await dispatch(loginUser({email, password}))  
     }
 
 

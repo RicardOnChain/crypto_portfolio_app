@@ -1,7 +1,7 @@
 export interface User{
     uId: string,
     email: string | null,
-    displayName: string | null,
+    username: string | null,
     photoURL: string | null,
 }
 
@@ -28,8 +28,7 @@ export interface LoginCredentials {
 export interface SignupCredentials {
   email: string;
   password: string;
-  confirmPassword: string;
-  displayName: string;
+  username: string;
 }
 //
 //export interface ResetPasswordData {
@@ -53,7 +52,7 @@ export interface SignupCredentials {
 export interface FirebaseUser{
     uId:string,
     email: string | null,
-    displayName: string | null,
+    username: string | null,
     photoURL: string | null,
 }
 //
@@ -113,7 +112,7 @@ export interface FirebaseUser{
 //
 //export interface AuthService {
 //  login: (email: string, password: string) => Promise<User>;
-//  signup: (email: string, password: string, displayName?: string) => Promise<User>;
+//  signup: (email: string, password: string, username?: string) => Promise<User>;
 //  logout: () => Promise<void>;
 //  resetPassword: (email: string) => Promise<void>;
 //  getCurrentUser: () => Promise<User | null>;
@@ -156,10 +155,10 @@ export interface FirebaseUser{
 //
 //// Extract specific fields from User type
 //export type UserEmail = Pick<User, 'email'>;
-//export type UserProfile_Minimal = Pick<User, 'uid' | 'email' | 'displayName'>;
+//export type UserProfile_Minimal = Pick<User, 'uid' | 'email' | 'username'>;
 //
 //// Make certain User fields optional for updates
-//export type UserUpdate = Partial<Pick<User, 'displayName' | 'photoURL'>>;
+//export type UserUpdate = Partial<Pick<User, 'username' | 'photoURL'>>;
 //
 //// ==========================================
 //// Export everything for easy importing
