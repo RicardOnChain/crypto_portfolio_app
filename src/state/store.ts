@@ -1,8 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { authSlice } from "./authSlice";
+import {authSlice}  from "./authSlice";
+import {portfolioSlice} from "./portfolioSlice";
+
 export const store = configureStore({
     reducer:{
-        auth: authSlice.reducer
+        auth: authSlice.reducer,
+        portfolio: portfolioSlice.reducer
     },
     devTools: process.env.NODE_ENV !== 'production'
 })

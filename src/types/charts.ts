@@ -1,4 +1,4 @@
-import { CoinGeckoResponse } from "./services"
+import { CoinGeckoResponse } from "./servicesTypes"
 
 
 // Helper type for chart timeframe options
